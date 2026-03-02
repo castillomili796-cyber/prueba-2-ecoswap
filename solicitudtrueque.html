@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Solicitud de Trueque - EcoSwap</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: system-ui;
+      background: #f5f5f7;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .solicitud-container {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      max-width: 450px;
+      width: 100%;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+
+    .solicitud-container h2 {
+      color: #2e7827;
+      margin-bottom: 10px;
+    }
+
+    #productoNombre {
+      font-weight: bold;
+      color: #2e7827;
+      margin-bottom: 15px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      resize: none;
+      font-size: 15px;
+      margin-top: 10px;
+    }
+
+    .btns {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .btn-enviar {
+      background: #2e7827;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-cancelar {
+      background: #999;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="solicitud-container">
+  <h2>Solicitud de Trueque</h2>
+
+  <p id="productoNombre"></p>
+
+  <label>Mensaje para el dueño del artículo:</label>
+  <textarea id="mensaje" placeholder="Escribe tu mensaje aquí..."></textarea>
+
+  <div class="btns">
+    <button id="btnEnviar" class="btn-enviar">Enviar solicitud</button>
+    <button id="btnCancelar" class="btn-cancelar">Cancelar</button>
+  </div>
+</div>
+
+<script>
+  // Recuperar el producto enviado desde la página principal
+  const producto = JSON.parse(localStorage.getItem("productoTrueque"));
+
+  if (!producto) {
+    alert("No se seleccionó ningún producto.");
+    window.location.href = "../index.html";
+  }
+
+  // Mostrar el nombre del producto
+  document.getElementById("productoNombre").textContent =
+    "Artículo solicitado: " + producto.title;
+
+  // Enviar solicitud
+  document.getElementById("btnEnviar").addEventListener("click", () => {
+    alert("Solicitud enviada. El dueño del artículo será notificado.");
+    localStorage.removeItem("productoTrueque");
+    window.location.href = "../index.html";
+  });
+
+  // Cancelar
+  document.getElementById("btnCancelar").addEventListener("click", () => {
+    window.location.href = "../index.html";
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoSwap - Portada</title>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    #registro {
+      background: white;
+      width: 90%;
+      max-width: 450px;
+      margin: 50px auto;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    #registro form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 12px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    header {
+      background-color: #ffffff;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+      position: sticky;
+      top: 0;
+    }
+
+    header nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    header nav a:hover {
+      color: #4caf50;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 60px;
+      background-color: #e8f5e9;
+      height: 80vh;
+    }
+
+    .hero-text {
+      max-width: 50%;
+    }
+
+    .hero-text h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      color: #2e7d32;
+    }
+
+    .login-box {
+      background-color: #fff;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      width: 350px;
+    }
+
+    .login-box h2 {
+      margin-bottom: 20px;
+      color: #4caf50;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1em;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 12px;
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1em;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .login-box button:hover {
+      background-color: #388e3c;
+    }
+
+    section {
+      padding: 60px;
+      text-align: center;
+    }
+
+    .columns {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 20px;
+    }
+
+    .column {
+      width: 30%;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div><strong>EcoSwap</strong></div>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#funciona">Cómo funciona</a>
+      <a href="#registro">Registro</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-text">
+      <h1>Dale nueva vida a lo que ya tienes</h1>
+      <p>Descubre una forma sostenible de intercambiar objetos en tu comunidad universitaria.</p>
+    </div>
+
+    <div class="login-box">
+      <h2>Inicia sesión</h2>
+
+      <form id="loginForm">
+        <input type="text" id="username" placeholder="Correo electrónico" required>
+        <input type="password" id="password" placeholder="Contraseña" required>
+        <button type="submit">Ingresar</button>
+      </form>
+
+      <p id="errorMsg" style="color:red; font-size:14px;"></p>
+
+      <p>¿No tienes cuenta? <a href="#registro">Regístrate aquí</a></p>
+    </div>
+  </section>
+
+  <section id="beneficios">
+    <h2>Beneficios</h2>
+    <div class="columns">
+      <div class="column">💰 Ahorro económico</div>
+      <div class="column">🌍 Reducción de residuos</div>
+      <div class="column">🤝 Comunidad confiable</div>
+    </div>
+  </section>
+
+  <section id="funciona">
+    <h2>Cómo funciona</h2>
+    <div class="columns">
+      <div class="column">📤 Sube tu objeto</div>
+      <div class="column">⭐ Gana créditos</div>
+      <div class="column">🔄 Intercambia por algo nuevo</div>
+    </div>
+  </section>
+
+  <!-- REGISTRO REAL -->
+  <section id="registro">
+    <h2>Registro</h2>
+
+    <form id="registerForm" style="max-width:400px; margin:auto; text-align:left;">
+      <label>Nombre completo</label>
+      <input type="text" id="regName" required>
+
+      <label>Correo electrónico</label>
+      <input type="email" id="regEmail" required>
+
+      <label>Contraseña</label>
+      <input type="password" id="regPass" required>
+
+      <button type="submit">Crear cuenta</button>
+    </form>
+  </section>
+
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <p>Escríbenos a: contacto@ecoswap.com</p>
+    <p>Síguenos en redes sociales</p>
+  </section>
+
+  <footer>
+    <p>EcoSwap: tu comunidad circular</p>
+  </footer>
+
+<!-- LOGIN REAL -->
+<script>
+  const loginForm = document.getElementById("loginForm");
+  const errorMsg = document.getElementById("errorMsg");
+
+  loginForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    const found = users.find(u => u.email === username && u.pass === password);
+
+    if (found) {
+      localStorage.setItem("currentUser", found.email);
+      window.location.href = "Index.html";
+
+    } else {
+      errorMsg.textContent = "Correo o contraseña incorrectos.";
+    }
+  });
+</script>
+
+<!-- REGISTRO REAL -->
+<script>
+  const registerForm = document.getElementById("registerForm");
+
+  registerForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("regName").value.trim();
+    const email = document.getElementById("regEmail").value.trim();
+    const pass = document.getElementById("regPass").value.trim();
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    const exists = users.some(u => u.email === email);
+
+    if (exists) {
+      alert("Este correo ya está registrado.");
+      return;
+    }
+
+    users.push({ name, email, pass });
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("Cuenta creada con éxito. Ahora puedes iniciar sesión.");
+  });
+</script>
+
+</body>
+</html>
